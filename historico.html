@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Histórico</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1>Histórico de Serviços</h1>
+    <table border="1">
+        <tr>
+            <th>Data</th>
+            <th>Horário</th>
+            <th>Cliente</th>
+            <th>Valor (R$)</th>
+        </tr>
+{% for servico in servicos %}
+<tr>
+    <td>{{ servico[1] }}</td> <!-- Nome -->
+    <td>{{ servico[2] }}</td> <!-- Telefone -->
+    <td>{{ servico[3] }}</td> <!-- Serviço -->
+    <td>{{ servico[4] }}</td> <!-- Data -->
+    <td>
+        <form action="{{ url_for('delete', id=servico[0]) }}" method="POST" style="display:inline;">
+            <button type="submit" onclick="return confirm('Tem certeza que deseja excluir este registro?')">
+                Excluir
+            </button>
+        </form>
+    </td>
+</tr>
+{% endfor %}
+
+    </table>
+    <br>
+    <a href="/">Registrar novo</a>
+</body>
+</html>
